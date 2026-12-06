@@ -9,7 +9,13 @@ WINDOW = 6
 
 # Redis version
 def is_allowed(client_id: str) -> bool:
-    pass
+    key = f"rate:{client_id}"
+
+    count = redis_client.incr(key)
+    if count == 1:
+        redis_client.expire(key, WINDOW)
+
+    return count <= LIMIT
 
 
 def rate_limiter(request: Request):
