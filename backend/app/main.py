@@ -1,6 +1,8 @@
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.routers.chat_routes import chat_router
+
 from .routers.auth_routes import auth_router
 from .utils.rate_limiter import rate_limiter
 
@@ -15,6 +17,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(chat_router)
 
 
 @app.get("/", dependencies=[Depends(rate_limiter)])
