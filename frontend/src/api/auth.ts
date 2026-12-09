@@ -20,7 +20,7 @@ type SigninResponse = {
 message:string
 }
 
-type ValidationErrorItem = {
+export type ValidationErrorItem = {
 
     type: string
     loc: string[]
@@ -30,7 +30,7 @@ type ValidationErrorItem = {
 
 }
 
-type ErrorResponse = {
+export type ErrorResponse = {
     detail: string | ValidationErrorItem[]
 }
 

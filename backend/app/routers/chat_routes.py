@@ -18,8 +18,8 @@ chat_router = APIRouter()
 @chat_router.post(path="/chat", status_code=status.HTTP_200_OK)
 async def chat(body: ChatRequest) -> ChatResponse:
     try:
-        response = model.invoke(input=HumanMessage(content=body.query))
-        return ChatResponse(response=response)
+        response = model.invoke(input=[HumanMessage(content=body.query)])
+        return ChatResponse(response=response.content)
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
